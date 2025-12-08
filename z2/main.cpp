@@ -53,7 +53,7 @@ SUITE(EncryptTest) {
         code cipher(8, "ABCDEFGH");
         std::string input1 = "HGFEDCBA";
         std::string input2 = "ABCDEFGH";
-        CHECK_EQUAL("ABCDEFGH", cipher.transcript(input1, input2));
+        CHECK_THROW(cipher.transcript(input1, input2), cipher_error);
     }
 }
 
@@ -92,7 +92,7 @@ SUITE(DecryptText) {
         code cipher(8, "Serafime");
         std::string input1 = "HGFEDCBA";
         std::string input2 = "ABCDEFGH";
-        CHECK_EQUAL("ABCDEFGH", cipher.transcript(input1, input2));
+        CHECK_THROW(cipher.transcript(input1, input2), cipher_error);
     }
 }
 
