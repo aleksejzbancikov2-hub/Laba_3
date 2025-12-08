@@ -52,6 +52,11 @@ string code::transcript(const string& text, const string& open_text) {
         }
     }
 
+    // ДОБАВЛЕНО: Проверка на максимальный ключ (key == 8)
+    if (key == 8) {
+        throw cipher_error("Максимальный ключ не поддерживается для расшифровки!");
+    }
+
     string t = getValidCipherText(text, open_text);
     int k = 0;
     int simvoli = t.size();
@@ -97,7 +102,7 @@ inline string code::getValidOpenText(const string& s) {
     }
 
     text.erase(remove_if(text.begin(), text.end(), [](char c) {
-        if ((c < 'A' || c > 'Z') && (c < 'a' || c > 'z') && c != ' ') {
+        if ((c < 'A'  c > 'Z') && (c < 'a'  c > 'z') && c != ' ') {
             throw cipher_error("В тексте встречены некорректные символы!");
         }
         return c == ' ';
